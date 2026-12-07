@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Максим Куземський</title>
+<meta name="description" content="Максим Куземський — студент КПІ ім. Ігоря Сікорського (ФІОТ, ІП-51). Машинне навчання, метаевристики, веброзробка.">
+<meta property="og:title" content="Максим Куземський">
+<meta property="og:description" content="Студент КПІ, ФІОТ. ML, алгоритми, веб.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#141821; --line:#232938; --text:#e7e9ee; --muted:#9aa3b5;
+    --accent:#ff8a3d; --accent2:#8b7bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,15,20,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font:700 15px Unbounded,sans-serif;letter-spacing:.02em;text-decoration:none}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--muted)}
+  nav ul a{text-decoration:none}
+  nav ul a:hover{color:var(--text)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  header.hero{position:relative;overflow:hidden;padding:120px 0 96px}
+  .glow{position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;
+        background:radial-gradient(circle,rgba(255,138,61,.28),rgba(139,123,255,.12) 45%,transparent 70%);filter:blur(20px);pointer-events:none}
+  .tag{font:500 13px 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.04em}
+  h1{font:700 clamp(40px,7vw,84px)/1.02 Unbounded,sans-serif;margin:18px 0 26px;letter-spacing:-.02em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:620px;font-size:19px;color:var(--muted)}
+  .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:.2s}
+  .btn.primary{background:var(--accent);color:#14100c;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-2px)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:64px}
+  .fact{background:var(--panel);padding:22px}
+  .fact b{display:block;font:700 28px Unbounded,sans-serif}
+  .fact span{font-size:13px;color:var(--muted)}
+
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  h2{font:700 clamp(26px,4vw,38px)/1.15 Unbounded,sans-serif;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:44px}
+  .num{font:500 13px 'JetBrains Mono',monospace;color:var(--accent2);margin-bottom:10px;display:block}
+
+  .feature{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px}
+  @media(max-width:800px){.feature{grid-template-columns:1fr}}
+  .badge{display:inline-block;font:500 12px 'JetBrains Mono',monospace;padding:4px 10px;border-radius:99px;border:1px solid var(--accent);color:var(--accent);margin-bottom:16px}
+  .feature h3{font:700 24px/1.25 Unbounded,sans-serif;margin-bottom:14px}
+  .feature p{color:var(--muted);margin-bottom:12px}
+  .metrics{display:grid;gap:14px}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:18px;background:#10131a}
+  .metric b{font:700 32px Unbounded,sans-serif;color:var(--accent)}
+  .metric small{display:block;color:var(--muted);font-size:13px}
+  .bar{height:8px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .team{font-size:14px;color:var(--muted);margin-top:18px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{border-color:#3a4256}
+  .card h3{font:700 19px Unbounded,sans-serif;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .card ul{color:var(--muted);font-size:14px;padding-left:18px;margin-bottom:18px}
+  .card ul li{margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;margin-bottom:16px}
+  .chip{font:500 12px 'JetBrains Mono',monospace;padding:4px 9px;border-radius:6px;background:#1c2130;color:#c6ccda}
+  .card .badge{align-self:flex-start}
+  .works{list-style:none;border-top:1px solid var(--line)}
+  .work{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .work h3{font:700 17px/1.4 Manrope,sans-serif;margin-bottom:6px}
+  .work p{color:var(--muted);font-size:14px}
+  .work .auth{font-size:13px;margin:4px 0 8px}
+  .work a.more{font:500 13px 'JetBrains Mono',monospace;color:var(--accent);text-decoration:none}
+  .wmeta{display:flex;flex-direction:column;gap:6px;font:500 13px 'JetBrains Mono',monospace;color:var(--accent2)}
+  .wmeta .kind{color:var(--muted)}
+  @media(max-width:640px){.work{grid-template-columns:1fr;gap:8px}}
+  .card a.more{font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td,th{padding:16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font:500 13px 'JetBrains Mono',monospace;color:var(--muted);width:200px;font-weight:500}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .skill h4{font:700 15px Unbounded,sans-serif;margin-bottom:10px}
+
+  .timeline{border-left:2px solid var(--line);margin-left:6px}
+  .ev{position:relative;padding:0 0 32px 28px}
+  .ev:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .ev time{font:500 13px 'JetBrains Mono',monospace;color:var(--accent2)}
+  .ev p{color:var(--muted)}
+
+  .sources li{margin-bottom:10px;color:var(--muted);font-size:14px}
+  .sources a{color:var(--text)}
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">МК<span>.</span></a>
+  <ul>
+    <li><a href="#community">Діяльність</a></li>
+    <li><a href="#hackathon">Хакатони</a></li>
+    <li><a href="#research">Наука</a></li>
+    <li><a href="#projects">Проєкти</a></li>
+    <li><a href="#study">Навчання</a></li>
+    <li><a href="#teaching">Менторство</a></li>
+    <li><a href="#contacts">Контакти</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <p class="tag">// КПІ ім. Ігоря Сікорського · ФІОТ · ІП-51</p>
+    <h1>Максим<br><em>Куземський</em></h1>
+    <p class="lead">Голова НТСА КПІ, колишній голова Студради КПІ, ментор з наукової діяльності. Автор 9 наукових публікацій. Учасник CASSINI, NASA Space Apps і SMArtf. Передбачаю зриви плазми в токамаках, розфарбовую графи бджолиними алгоритмами й роблю сайти для студентських ініціатив.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Kuzemskyi-Maksym" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="#research">Наукові роботи</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>II місце</b><span>ML-хакатон «Код плазми», 2026</span></div>
+      <div class="fact"><b>72%</b><span>зривів плазми спіймала модель команди</span></div>
+      <div class="fact"><b>9</b><span>наукових публікацій у 2026</span></div>
+      <div class="fact"><b>4+</b><span>хакатони: Код плазми, CASSINI, NASA, SMArtf</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="community"><div class="wrap">
+  <span class="num">01 / громадська діяльність</span>
+  <h2>Студентське самоврядування</h2>
+  <p class="sub">Наука, студентське самоврядування та спільнота.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <article class="card">
+      <span class="badge">зараз</span>
+      <h3>Голова НТСА</h3>
+      <p>Очолюю Наукове товариство студентів та аспірантів: допомагаю студентам займатися наукою, знаходити керівників, конференції й гранти.</p>
+    </article>
+    <article class="card">
+      <span class="badge">26.04 – 12.09.2026</span>
+      <h3>Голова Студради КПІ</h3>
+      <p>Очолював Студентську раду КПІ та представляв інтереси студентства перед адміністрацією університету.</p>
+    </article>
+    <article class="card">
+      <span class="badge">засновник</span>
+      <h3>Департамент наукової діяльності</h3>
+      <p>Створив у Студраді департамент, який займається науковою діяльністю студентів.</p>
+    </article>
+    <article class="card">
+      <span class="badge">з вересня 2026</span>
+      <h3>Студентське братство Києва</h3>
+      <p>Учасник Студентського братства Києва.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="hackathon"><div class="wrap">
+  <span class="num">02 / хакатони</span>
+  <h2>Хакатони</h2>
+  <p class="sub">Найкращий результат — «Код плазми», ML-хакатон у КПІ ім. Ігоря Сікорського, 9–11 жовтня 2026 року.</p>
+  <div class="feature">
+    <div>
+      <span class="badge">🥈 II місце · команда Lesychky</span>
+      <h3>Передбачення зривів плазми в токамаку</h3>
+      <p>Завдання — навчитися заздалегідь розпізнавати момент, коли плазмовий розряд раптово втрачає стабільність. Це одна з найнебезпечніших подій у термоядерних установках.</p>
+      <p>Команда побудувала три моделі: фізичну, нейромережу та градієнтний бустинг. Перевірили 12 гіпотез, і для кожної критерії успіху записали наперед. У фінал пішла фізична модель — вона виявилась найточнішою.</p>
+      <p class="team">Команда: Максим Куземський (ІП-51), Тимофій Бузинний (ІК-51), Мілан Іліч (ІА-51), Богдан Коваленко (ІК-51), Євгенія Вретік (КП-42), Валентин Лесик (аспірант кафедри ІСТ).</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>72%</b><small>зривів виявлено моделлю команди</small><div class="bar"><i style="width:72%"></i></div></div>
+      <div class="metric"><b>29%</b><small>у базового рішення</small><div class="bar"><i style="width:29%;opacity:.5"></i></div></div>
+      <div class="metric"><b>0.3 с</b><small>попередження до зриву · 5% хибних тривог</small></div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <article class="card"><span class="badge">27–29.11.2026 · учасник</span><h3>CASSINI Hackathon</h3><p>Європейський хакатон ЄС про космічні технології: рішення на основі даних Copernicus і Galileo.</p></article>
+    <article class="card"><span class="badge">14–15.11.2026 · 22 місце зі 161</span><h3>NASA Space Apps Challenge</h3><p>Проєкт <b>Field Shift UA</b> — порадник із сівозмін для українських полів на даних NASA. 22 місце зі 161.</p><a class="more" href="https://kuzemskyi-maksym.github.io/field-shift-ua/" target="_blank" rel="noopener">Демо ↗</a></article>
+    <article class="card"><span class="badge">півфінал</span><h3>SMArtf</h3><p>Команда дійшла до півфіналу. Моя роль: концептуалізація розробки, складання кошторису та керування командою.</p><div class="chips" style="margin-top:4px"><span class="chip">концепція</span><span class="chip">кошторис</span><span class="chip">тімлід</span></div></article>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <span class="num">03 / наука</span>
+  <h2>Наукові роботи</h2>
+  <p class="sub">5 статей у фахових журналах і 4 доповіді на конференціях за 2026 рік. Плюс наукова робота з бджолиних алгоритмів (див. «Проєкти»).</p>
+  <div class="cta" style="margin:0 0 32px"><a class="btn primary" href="https://orcid.org/0009-0002-4954-7042" target="_blank" rel="noopener">ORCID 0009-0002-4954-7042 ↗</a></div>
+  <ul class="works">
+    <li class="work"><div class="wmeta"><span>13.11.2026</span><span class="kind">доповідь</span></div><div><h3>Гейміфікація навчання з охорони праці як засіб підвищення ефективності засвоєння знань</h3><p>Проблеми охорони праці, промислової та цивільної безпеки</p><p class="auth">М. Куземський</p></div></li>
+    <li class="work"><div class="wmeta"><span>09.11.2026</span><span class="kind">доповідь</span></div><div><h3>Swarm intelligence: how honeybee foraging inspires optimization algorithms</h3><p>Significant Achievements in Science and Technology</p><p class="auth">M. Kuzemskyi</p></div></li>
+    <li class="work"><div class="wmeta"><span>29.09.2026</span><span class="kind">стаття</span></div><div><h3>Модель і метод консолідації віртуальних машин хмарного ЦОД із застосуванням квантових алгоритмів</h3><p>Вісник Східноукраїнського національного університету імені Володимира Даля</p><p class="auth">Є. В. Жариков, М. В. Куземський, Ю. В. Полупан, О. А. Зарічковий, К. І. Ліщук</p><a class="more" href="https://doi.org/10.33216/1998-7927-2026-303-5-5-10" target="_blank" rel="noopener">DOI 10.33216/1998-7927-2026-303-5-5-10 ↗</a></div></li>
+    <li class="work"><div class="wmeta"><span>27.09.2026</span><span class="kind">стаття</span></div><div><h3>Гібридний метод виявлення вразливостей у програмному забезпеченні</h3><p>Адаптивні системи автоматичного управління</p><p class="auth">М. Куземський, Т. Ліхоузова</p><a class="more" href="https://doi.org/10.20535/1560-8956.50.2026.372309" target="_blank" rel="noopener">DOI 10.20535/1560-8956.50.2026.372309 ↗</a></div></li>
+    <li class="work"><div class="wmeta"><span>18.08.2026</span><span class="kind">стаття</span></div><div><h3>Прогнозування відсіву студентів у вищій школі: статистичні та ансамблеві підходи машинного навчання</h3><p>Адаптивні системи автоматичного управління</p><p class="auth">М. Куземський, О. Кондратюк</p><a class="more" href="https://doi.org/10.20535/1560-8956.49.2026.369467" target="_blank" rel="noopener">DOI 10.20535/1560-8956.49.2026.369467 ↗</a></div></li>
+    <li class="work"><div class="wmeta"><span>23.06.2026</span><span class="kind">доповідь</span></div><div><h3>A method of toxic content classification based on hybrid TF-IDF representation and comparative analysis of machine learning models</h3><p>The International Conference on Security, Fault Tolerance, Intelligence</p><p class="auth">M. Kuzemskyi, K. Iakhnovska, V. Rusinov</p></div></li>
+    <li class="work"><div class="wmeta"><span>09.02.2026</span><span class="kind">стаття</span></div><div><h3>Емпіричний аналіз енергоефективності контейнерів C++ STL</h3><p>Адаптивні системи автоматичного управління</p><p class="auth">М. Куземський, О. Лісовиченко</p><a class="more" href="https://doi.org/10.20535/1560-8956.48.2026.351892" target="_blank" rel="noopener">DOI 10.20535/1560-8956.48.2026.351892 ↗</a></div></li>
+    <li class="work"><div class="wmeta"><span>2026</span><span class="kind">доповідь</span></div><div><h3>Застосування методів машинного навчання для прогнозування поширення радіонуклідного забруднення на територіях Чорнобильської зони відчуження</h3><p>Матеріали конференції «Чорнобильська катастрофа»</p><p class="auth">М. Куземський, О. І. Лісовиченко</p></div></li>
+    <li class="work"><div class="wmeta"><span>2026</span><span class="kind">доповідь</span></div><div><h3>Великі мовні моделі як інструмент оцінки громадянських компетентностей молоді: можливості та обмеження</h3><p>Конференція «Молодь як рушійна сила демократії: репрезентація та легітимізація»</p><p class="auth">М. Куземський</p></div></li>
+  </ul>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <span class="num">04 / проєкти</span>
+  <h2>Проєкти</h2>
+  <p class="sub">Частина з них — нижче, решта в <a href="https://github.com/Kuzemskyi-Maksym" target="_blank" rel="noopener" style="color:var(--accent)">моєму репозиторії ↗</a>.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Field Shift UA</h3>
+      <p>Порадник із сівозмін для конкретного поля, зроблений на NASA Space Apps 2026. Поєднує супутникові дані NASA з українською економікою й радить, що сіяти та яку сівозміну обрати на 2027–2030 роки.</p>
+      <ul><li>1 455 645 реальних полів у 22 областях (NASA Harvest)</li><li>Відновлення історії культур за NDVI з HLS 30 м</li><li>Моделювання сівозмін на 25 роках погоди NASA POWER (водний баланс FAO-56)</li></ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">NASA Earth data</span><span class="chip">FAO-56</span><span class="chip">MIT</span></div>
+      <div style="display:flex;gap:16px"><a class="more" href="https://kuzemskyi-maksym.github.io/field-shift-ua/" target="_blank" rel="noopener">Демо ↗</a><a class="more" href="https://github.com/Kuzemskyi-Maksym/field-shift-ua" target="_blank" rel="noopener">Репозиторій ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>Квантове розміщення ВМ</h3>
+      <p>Порівняння методів розв'язання задачі консолідації віртуальних машин у формі QUBO/CQM. QAOA запускається на реальному квантовому процесорі IQM Garnet через Amazon Braket. Продовжує статтю у Віснику СНУ ім. Даля.</p>
+      <ul><li>Задача на 10–28 кубітів</li><li>Критерій із вартістю міграцій ВМ</li><li>Класичні еталони: ГА та BRKGA</li></ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">QAOA</span><span class="chip">Amazon Braket</span><span class="chip">QUBO</span></div>
+      <div style="display:flex;gap:16px"><a class="more" href="https://github.com/Kuzemskyi-Maksym/quantum-vm-placement-braket" target="_blank" rel="noopener">Репозиторій ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>abc-graph-coloring</h3>
+      <p>Наукова робота: бджолині алгоритми (Artificial Bee Colony) для задачі розфарбування графа — порівняння відомих модифікацій і розробка власних. Керівник — М. Головченко (ФІОТ).</p>
+      <ul>
+        <li>Три власні модифікації (A, B, C) проти HABC, TabuCol, DSATUR, RLF</li>
+        <li>Точний branch-and-bound довів оптимум на 9 із 18 графів</li>
+        <li>Модифікація B — найкращий середній ранг (4.61), відхилення 10.5% проти 11.8% у TabuCol</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">метаевристики</span><span class="chip">DIMACS</span><span class="chip">tabu search</span></div>
+      <a class="more" href="https://github.com/Kuzemskyi-Maksym/abc-graph-coloring" target="_blank" rel="noopener">Репозиторій ↗</a>
+    </article>
+    <article class="card">
+      <h3>ЕнергоКампус</h3>
+      <p>Сайт студентської ініціативи з енергоефективності КПІ на основі досвіду програми UDEPP: новини, поради з енергозбереження, статистика по корпусах і форма звернень.</p>
+      <ul>
+        <li>Сторінки новин із фільтрами й пошуком</li>
+        <li>Статистика з графіками та рейтингом корпусів</li>
+        <li>Форма звернень, що дублює Telegram-бота</li>
+      </ul>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Tailwind v4</span><span class="chip">Recharts</span></div>
+      <a class="more" href="https://github.com/Kuzemskyi-Maksym/EnergyCampus" target="_blank" rel="noopener">Репозиторій ↗</a>
+    </article>
+    <article class="card">
+      <h3>Content Plan Bot</h3>
+      <p>Telegram-бот для ведення контент-плану.</p>
+      
+      <div class="chips"><span class="chip">TypeScript</span><span class="chip">Telegraf</span><span class="chip">Vercel</span></div>
+      <div style="display:flex;gap:16px"><a class="more" href="https://github.com/Kuzemskyi-Maksym/content_plan" target="_blank" rel="noopener">Репозиторій ↗</a></div>
+    </article>
+    <article class="card">
+      <h3>Сайт кандидата в Президенти СС КПІ</h3>
+      <p>Передвиборчий сайт Андрія Грабовського.</p>
+      
+      <div class="chips"><span class="chip">HTML</span><span class="chip">Node.js</span><span class="chip">Vercel</span></div>
+      <div style="display:flex;gap:16px"><a class="more" href="https://github.com/Kuzemskyi-Maksym/grabovskyi-site" target="_blank" rel="noopener">Репозиторій ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="study"><div class="wrap">
+  <span class="num">05 / навчання</span>
+  <h2>Освіта</h2>
+  <p class="sub">Публічні дані з рейтингів КПІ.</p>
+  <table>
+    <tr><th>Університет</th><td>КПІ ім. Ігоря Сікорського</td></tr>
+    <tr><th>Факультет</th><td>Факультет інформатики та обчислювальної техніки (ФІОТ)</td></tr>
+    <tr><th>Кафедра</th><td>Інформатики та програмної інженерії</td></tr>
+    <tr><th>Група</th><td>ІП-51 (вступ — 2025)</td></tr>
+    <tr><th>Вступний рейтинг</th><td>176.44</td></tr>
+    <tr><th>Рейтинг ФІОТ</th><td>90.50 → 91.92 (1-й і 2-й семестри 2025/26)</td></tr>
+  </table>
+
+  <div class="skills" style="margin-top:56px">
+    <div class="skill"><h4>Машинне навчання</h4><div class="chips"><span class="chip">фізичні моделі</span><span class="chip">нейромережі</span><span class="chip">градієнтний бустинг</span></div></div>
+    <div class="skill"><h4>Алгоритми</h4><div class="chips"><span class="chip">ABC</span><span class="chip">tabu search</span><span class="chip">branch &amp; bound</span><span class="chip">графи</span></div></div>
+    <div class="skill"><h4>Веб</h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span></div></div>
+    <div class="skill"><h4>Мови</h4><div class="chips"><span class="chip">Python</span><span class="chip">TypeScript</span></div></div>
+  </div>
+</div></section>
+
+<section id="teaching"><div class="wrap">
+  <span class="num">06 / викладання</span>
+  <h2>Менторство й репетиторство</h2>
+  <p class="sub">Пояснюю складне просто.</p>
+  <div class="grid">
+    <article class="card"><span class="badge">зараз</span><h3>Ментор з наукової діяльності</h3><p>Супроводжую студентів у науці: від вибору теми й постановки гіпотез до тексту роботи та виступу на конференції.</p></article>
+    <article class="card"><span class="badge">досвід</span><h3>Репетитор</h3><p>Готував учнів і студентів з кількох предметів.</p>
+      <div class="chips" style="margin-top:8px"><span class="chip">англійська мова</span><span class="chip">математика</span><span class="chip">математичний аналіз</span><span class="chip">історія України</span><span class="chip">українська мова</span></div></article>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <span class="num">07 / хронологія</span>
+  <h2>Хронологія</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="timeline">
+    <div class="ev"><time>2025</time><p>Вступ до КПІ ім. Ігоря Сікорського, ФІОТ, група ІП-51.</p></div>
+    <div class="ev"><time>січень 2026</time><p>Рейтинг за 1-й семестр — 90.50.</p></div>
+    <div class="ev"><time>26 квітня 2026</time><p>Обраний головою Студентської ради КПІ.</p></div>
+    <div class="ev"><time>липень 2026</time><p>Рейтинг за 2-й семестр — 91.92.</p></div>
+    <div class="ev"><time>12 вересня 2026</time><p>Завершення каденції голови Студради КПІ.</p></div>
+    <div class="ev"><time>вересень 2026</time><p>Вступ до Студентського братства Києва.</p></div>
+    <div class="ev"><time>9–11 жовтня 2026</time><p>II місце на ML-хакатоні «Код плазми» з командою Lesychky.</p></div>
+    <div class="ev"><time>жовтень 2026</time><p>Наукова робота з бджолиних алгоритмів розфарбування графа; сайт «ЕнергоКампус».</p></div>
+    <div class="ev"><time>23 жовтня 2026</time><p>Кафедра ІПІ публікує новину про перемогу на хакатоні.</p></div>
+    <div class="ev"><time>14–15 листопада 2026</time><p>NASA Space Apps Challenge — 22 місце зі 161.</p></div>
+    <div class="ev"><time>27–29 листопада 2026</time><p>CASSINI Hackathon.</p></div>
+  </div>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+  <span class="num">08 / контакти</span>
+  <h2>Контакти</h2>
+  <p class="sub">Найпростіше — через GitHub.</p>
+  <div class="cta" style="margin-top:0">
+    <a class="btn primary" href="https://github.com/Kuzemskyi-Maksym" target="_blank" rel="noopener">github.com/Kuzemskyi-Maksym ↗</a>
+    <a class="btn" href="https://orcid.org/0009-0002-4954-7042" target="_blank" rel="noopener">ORCID ↗</a>
+    <!-- Додай свої контакти: -->
+    <!-- <a class="btn" href="mailto:you@example.com">Email</a> -->
+    <!-- <a class="btn" href="https://t.me/username">Telegram</a> -->
+    <!-- <a class="btn" href="https://linkedin.com/in/username">LinkedIn</a> -->
+  </div>
+
+  <h3 style="font:700 16px Unbounded,sans-serif;margin:64px 0 16px">Джерела</h3>
+  <ul class="sources">
+    <li><a href="https://ipi.kpi.ua/nash-student-maksym-kuzemskyj-pryzer-ml-hakatonu-kod-plazmy/" target="_blank" rel="noopener">Наш студент, Максим Куземський — призер ML-хакатону «Код плазми»</a> — кафедра ІПІ, КПІ</li>
+    <li><a href="https://orcid.org/0009-0002-4954-7042" target="_blank" rel="noopener">ORCID 0009-0002-4954-7042</a> — наукові роботи</li>
+    <li><a href="https://github.com/Kuzemskyi-Maksym" target="_blank" rel="noopener">github.com/Kuzemskyi-Maksym</a> — усі проєкти</li>
+    <li><a href="https://github.com/Kuzemskyi-Maksym/abc-graph-coloring" target="_blank" rel="noopener">abc-graph-coloring</a> — GitHub</li>
+    <li><a href="https://github.com/Kuzemskyi-Maksym/EnergyCampus" target="_blank" rel="noopener">EnergyCampus</a> — GitHub</li>
+    <li><a href="https://dnvr.kpi.ua/wp-content/uploads/2025/09/2025-2026-1%D0%9A-%D0%A4%D0%86%D0%9E%D0%A2.pdf" target="_blank" rel="noopener">Вступний рейтинг 1 курсу ФІОТ</a> — КПІ</li>
+    <li><a href="https://dsr.kpi.ua/wp-content/uploads/2026/01/%D0%A4%D0%86%D0%9E%D0%A2.pdf" target="_blank" rel="noopener">Рейтинг студентів ФІОТ, 1-й семестр</a> — КПІ</li>
+    <li><a href="https://dnvr.kpi.ua/wp-content/uploads/2026/07/2025-2026-2-%D0%A4%D0%86%D0%9E%D0%A2_%D0%A0%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3.pdf" target="_blank" rel="noopener">Рейтинг студентів ФІОТ, 2-й семестр</a> — КПІ</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Максим Куземський</span>
+  <span>Київ, Україна</span>
+</div></footer>
+
+</body>
+</html>
